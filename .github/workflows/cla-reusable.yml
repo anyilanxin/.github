@@ -16,6 +16,7 @@ on:
 permissions:
   actions: write
   contents: write
+  issues: write
   pull-requests: write
   statuses: write
 
@@ -25,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "CLA Assistant"
+        id: cla
         if: >-
           github.event_name == 'pull_request_target' ||
           (github.event.issue.pull_request != null &&
@@ -53,3 +55,41 @@ jobs:
           custom-allsigned-prcomment: >-
             All contributors have signed the CLA. Thank you for contributing to Anyilanxin!
             所有贡献者均已签署 CLA，感谢您对安一兰心开源项目的贡献！
+
+      - name: "Update CLA Label"
+        if: ${{ !cancelled() && (steps.cla.outcome == 'success' || steps.cla.outcome == 'failure') }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prNumber = context.payload.pull_request?.number ?? context.payload.issue?.number;
+            if (!prNumber) return;
+
+            const signed = '${{ steps.cla.outcome }}' === 'success';
+            const { owner, repo } = context.repo;
+
+            const ensureLabel = async (name, color, description) => {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch (err) {
+                if (err.status === 404) {
+                  await github.rest.issues.createLabel({ owner, repo, name, color, description });
+                } else {
+                  throw err;
+                }
+              }
+            };
+
+            const signedLabel = 'CLA Signed';
+            const requiredLabel = 'CLA Required';
+            await ensureLabel(signedLabel, '0e8a16', 'All contributors have signed the CLA');
+            await ensureLabel(requiredLabel, 'd93f0b', 'CLA signature required before merging');
+
+            const addLabel = signed ? signedLabel : requiredLabel;
+            const removeLabel = signed ? requiredLabel : signedLabel;
+
+            await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: [addLabel] });
+            try {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name: removeLabel });
+            } catch (err) {
+              if (err.status !== 404) throw err;
+            }
