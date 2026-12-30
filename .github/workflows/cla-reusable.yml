@@ -60,7 +60,7 @@ jobs:
 
       - name: "Update CLA Label"
         if: ${{ !cancelled() && (steps.cla.outcome == 'success' || steps.cla.outcome == 'failure') }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const prNumber = context.payload.pull_request?.number ?? context.payload.issue?.number;
