@@ -1,0 +1,35 @@
+name: Bug Report / 缺陷反馈
+description: Report a reproducible bug or unexpected behavior / 报告可复现的缺陷或异常行为
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / 问题描述
+      description: A clear and concise description of the bug. / 清晰简明地描述你遇到的问题。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior / 预期与实际行为
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      description: Provide minimal steps, sample BPMN/DMN, or logs. / 提供最小复现步骤、示例文件或错误日志。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / 环境信息
+      value: |
+        - Project & Version / 项目与版本:
+        - OS / 操作系统:
+        - JDK / Node Version:
+    validations:
+      required: true

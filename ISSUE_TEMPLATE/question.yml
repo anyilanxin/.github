@@ -1,0 +1,20 @@
+name: Question / 使用咨询
+description: Ask a question about usage, deployment, or architecture / 咨询使用、部署或架构相关问题
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question / 咨询内容
+      description: Describe your question clearly. / 请清晰描述你的问题。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & Environment / 使用场景与环境
+      value: |
+        - Project & Version / 项目与版本:
+        - Deployment / 部署方式:
+    validations:
+      required: false
