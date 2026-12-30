@@ -7,7 +7,7 @@ on:
         description: "Comma-separated GitHub usernames or patterns exempt from signing the CLA"
         required: false
         type: string
-        default: "zxuanhong,dependabot[bot],renovate[bot],github-actions[bot]"
+        default: "dependabot[bot],renovate[bot],github-actions[bot]"
     secrets:
       CLA_SIGNATURES_TOKEN:
         description: "Fine-grained PAT with Contents Read/Write access to anyilanxin/.github"
