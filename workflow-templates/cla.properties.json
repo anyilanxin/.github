@@ -1,0 +1,6 @@
+{
+  "name": "Anyilanxin CLA Check",
+  "description": "Require external contributors to sign the Anyilanxin Contributor License Agreement before merging PRs.",
+  "iconName": "octicon law",
+  "categories": ["Automation"]
+}

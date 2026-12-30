@@ -1,0 +1,55 @@
+name: "Reusable CLA Assistant"
+
+on:
+  workflow_call:
+    inputs:
+      allowlist:
+        description: "Comma-separated GitHub usernames or patterns exempt from signing the CLA"
+        required: false
+        type: string
+        default: "zxuanhong,dependabot[bot],renovate[bot],github-actions[bot]"
+    secrets:
+      CLA_SIGNATURES_TOKEN:
+        description: "Fine-grained PAT with Contents Read/Write access to anyilanxin/.github"
+        required: true
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+  statuses: write
+
+jobs:
+  CLAAssistant:
+    name: "CLA Assistant"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "CLA Assistant"
+        if: >-
+          github.event_name == 'pull_request_target' ||
+          (github.event.issue.pull_request != null &&
+            (contains(github.event.comment.body, 'I have read the CLA Document and I hereby sign the CLA') ||
+              contains(github.event.comment.body, 'recheck')))
+        # Note: upstream contributor-assistant/github-action was archived in 2026-03.
+        # Consider forking it to anyilanxin/cla-action if future Node runtime updates are needed.
+        uses: contributor-assistant/github-action@v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_SIGNATURES_TOKEN }}
+        with:
+          path-to-signatures: "signatures/v1/cla.json"
+          path-to-document: "https://github.com/anyilanxin/.github/blob/main/CLA.md"
+          branch: "main"
+          remote-organization-name: "anyilanxin"
+          remote-repository-name: ".github"
+          allowlist: ${{ inputs.allowlist }}
+          lock-pullrequest-aftermerge: true
+          custom-notsigned-prcomment: >-
+            Thank you for your submission! We require all contributors to sign our
+            [Contributor License Agreement (CLA)](https://github.com/anyilanxin/.github/blob/main/CLA.md)
+            before we can merge your Pull Request.
+            感谢您的贡献！合并前请先阅读我们的
+            [贡献者许可协议（CLA）](https://github.com/anyilanxin/.github/blob/main/CLA.md)。
+          custom-allsigned-prcomment: >-
+            All contributors have signed the CLA. Thank you for contributing to Anyilanxin!
+            所有贡献者均已签署 CLA，感谢您对安一兰心开源项目的贡献！
