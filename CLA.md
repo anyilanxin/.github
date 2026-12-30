@@ -1,6 +1,6 @@
 # Anyilanxin Contributor License Agreement (CLA) v1.0
 
-Thank you for your interest in contributing to open-source projects maintained by **Anyilanxin (安一兰心)** under the `github.com/anyilanxin` organization ("We" or "Us").
+Thank you for your interest in contributing to open-source projects under the `github.com/anyilanxin` organization, owned and maintained by **Xuanhong Zhou (周玄红)** under the **Anyilanxin (安一兰心)** project name (`anyilanxin@aliyun.com`, GitHub: `@zxuanhong`), together with his legal successors and assigns ("We" or "Us").
 
 This Contributor License Agreement ("Agreement") clarifies the intellectual property rights granted with Contributions from any person or entity. In case of any discrepancy between the English and Chinese versions below, **the English version shall prevail**.
 
@@ -10,6 +10,7 @@ This Contributor License Agreement ("Agreement") clarifies the intellectual prop
 
 ### 1. Definitions
 
+- **"We" (or "Us" / "Our")** means **Xuanhong Zhou (周玄红)**, acting as the individual owner and maintainer of the **Anyilanxin (安一兰心)** open-source projects (`anyilanxin@aliyun.com`, GitHub: `@zxuanhong`), together with his legal successors and assigns (including any legal entity established under the Anyilanxin name or otherwise assuming ownership of the Work).
 - **"You" (or "Your")** means the copyright owner or legal entity authorized by the copyright owner that is making this Agreement with Us. For legal entities, the entity making a Contribution and all other entities that control, are controlled by, or are under common control with that entity are considered to be a single Contributor.
 - **"Contribution"** means any original work of authorship, including any modifications or additions to an existing work, that is intentionally submitted by You to Us for inclusion in, or documentation of, any of the projects owned or managed by Us (the "Work"). "Submitted" means any form of electronic, verbal, or written communication sent to Us or Our representatives, including but not limited to pull requests, issues, code reviews, and commits on GitHub.
 
@@ -34,7 +35,11 @@ You represent that:
 
 UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, YOU PROVIDE YOUR CONTRIBUTIONS ON AN **"AS IS" BASIS**, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
 
-### 6. How to Sign
+### 6. Assignment
+
+We may assign or transfer this Agreement, together with all rights and licenses granted hereunder, to any successor, affiliate, foundation, or newly established legal entity that assumes ownership or stewardship of the Work, without requiring You to re-execute this Agreement.
+
+### 7. How to Sign
 
 To sign this Agreement electronically, reply to the CLA bot comment in your GitHub Pull Request with the exact phrase:
 
@@ -48,10 +53,11 @@ By posting this comment, You acknowledge that You have read and agreed to this A
 
 ## 中文参考译文（仅供参考，以英文版为准）
 
-感谢您向 **安一兰心（Anyilanxin）** 在 `github.com/anyilanxin` 组织下维护的开源项目（下称“我们”）提交贡献。本《贡献者许可协议》（下称“本协议”）用于明确您向我们提交的贡献所涉及的知识产权授权。
+感谢您向 `github.com/anyilanxin` 组织下的开源项目提交贡献。本组织项目目前由自然人 **周玄红（Xuanhong Zhou，邮箱：`anyilanxin@aliyun.com`，GitHub：`@zxuanhong`）** 以 **安一兰心（Anyilanxin）** 品牌个人拥有与维护，连同其合法继承人和受让人（统称“我们”）。本《贡献者许可协议》（下称“本协议”）用于明确您向我们提交的贡献所涉及的知识产权授权。
 
 ### 1. 定义
 
+- **“我们”**：指以 **安一兰心（Anyilanxin）** 品牌拥有并维护本开源项目群的自然人 **周玄红（Xuanhong Zhou，邮箱：`anyilanxin@aliyun.com`，GitHub：`@zxuanhong`）**，以及其合法继承人与受让人（包括未来拟以安一兰心/Anyilanxin 名义设立或承接本项目所有权的法人实体）。
 - **“您”**：指与我们签订本协议的著作权人或经著作权人授权的法人实体。
 - **“贡献”**：指您有意提交给我们的任何原创作品（包括对现有作品的修改或补充），涵盖通过 GitHub Pull Request、Issue、代码评审、Commit 等任何电子或书面形式提交的代码、文档及其他内容。
 
@@ -74,7 +80,11 @@ By posting this comment, You acknowledge that You have read and agreed to this A
 
 除适用法律要求或书面另有约定外，您的贡献按**“现状”（AS IS）**提供，不附带任何明示或默示的担保或条件（包括但不限于权属、不侵权、适销性或特定用途适用性的担保）。
 
-### 6. 签署方式
+### 6. 权利转让
+
+我们有权将本协议及本协议项下授予的全部权利与许可一并转让给承接本项目所有权或管理权的任何继承方、关联方、基金会或新设立的法人实体，而无需您重新签署本协议。
+
+### 7. 签署方式
 
 在您提交的 GitHub Pull Request 下回复以下完整语句即视为电子签署本协议：
 
